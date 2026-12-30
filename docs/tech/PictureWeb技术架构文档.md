@@ -37,7 +37,7 @@ graph TD
 
 - **前端**: Vue3 + Vite7 + Element Plus
 - **初始化工具**: Vite
-- **后端**: Python 3.12 + Flask 3（生产 Waitress）
+- **后端**: Python 3.13 + Flask 3（生产 Waitress）
 - **数据库**: SQLite3
 - **鉴权与配置**: `itsdangerous` 签名 Token（`SECRET_KEY` 来自未跟踪的 `.env`）；`python-dotenv` 加载 `.env`；`config.yaml` 只存非敏感运行配置
 - **部署模式**: 非前后端分离，Flask托管静态资源
@@ -582,7 +582,7 @@ PicGallery/
 │   │   ├── routes/              # auth.py / folder.py / image.py / bookmarks.py / admin.py / settings.py
 │   │   ├── services/            # scanner.py（扫描）/ thumbnail.py（缩略图与预生成）
 │   │   └── utils/db.py          # 连接、建表、轻量迁移、FTS5 索引、管理员/访客初始化
-│   ├── venv/                    # Python 3.12.7 虚拟环境（git 忽略）
+│   ├── venv/                    # Python 3.13.13 虚拟环境（git 忽略）
 │   ├── requirements.txt         # Python 依赖
 │   └── run.py                   # 开发入口（Flask dev server）
 ├── web/                         # Vue3 + Vite 前端

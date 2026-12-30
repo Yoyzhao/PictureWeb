@@ -11,9 +11,9 @@ if (!(Get-Command node -ErrorAction SilentlyContinue)) {
     Write-Error "未找到 Node.js，请先安装。"
     exit 1
 }
-$python = "py -3.12"
+$python = "py -3.13"
 try { Invoke-Expression "$python --version" | Out-Null } catch {
-    Write-Error "未找到 Python 3.12（py -3.12），请先安装。"
+    Write-Error "未找到 Python 3.13（py -3.13），请先安装。"
     exit 1
 }
 
@@ -39,9 +39,12 @@ Pop-Location
 # 4. 后端环境准备（虚拟环境固定在 server/venv）
 Write-Host "4. 准备后端环境..." -ForegroundColor Yellow
 if (!(Test-Path server\venv)) {
-    py -3.12 -m venv server\venv
+    py -3.13 -m venv server\venv
 }
 & .\server\venv\Scripts\python.exe -m pip install --upgrade pip
+# Python 3.13 上 PyYAML 6.0.1 无预编译 wheel，需用 setuptools 83.0.0 非隔离构建
+& .\server\venv\Scripts\python.exe -m pip install "setuptools==83.0.0" wheel
+& .\server\venv\Scripts\python.exe -m pip install --no-build-isolation "PyYAML==6.0.1"
 & .\server\venv\Scripts\python.exe -m pip install -r server\requirements.txt
 
 # 5. 数据目录初始化

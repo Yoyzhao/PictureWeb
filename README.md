@@ -18,7 +18,7 @@ PicGallery 是一个轻量级、响应式的个人相册管理系统。它支持
 ## 🛠️ 技术栈
 
 - **前端**: Vue 3 (Composition API), Vite, TypeScript, Pinia, Element Plus, Axios.
-- **后端**: Python 3.12, Flask, SQLite3, Pillow (图片处理), Waitress (生产 WSGI).
+- **后端**: Python 3.13, Flask, SQLite3, Pillow (图片处理), Waitress (生产 WSGI).
 - **鉴权**: `itsdangerous` 签名 Token，密钥来自未跟踪的 `.env`。
 - **样式**: CSS Variables, Tailwind-like utility classes.
 
@@ -27,7 +27,7 @@ PicGallery 是一个轻量级、响应式的个人相册管理系统。它支持
 ### 前提条件
 
 - Node.js v18+
-- Python 3.12（本机 `D:\Python\Python312`；`D:\Python\Python313` 也可用，但项目 venv 使用 3.12）
+- Python 3.13（本机 `D:\Python\Python313`；项目 venv 使用 3.13.13）
 
 ### 本地配置
 
@@ -42,10 +42,12 @@ PicGallery 是一个轻量级、响应式的个人相册管理系统。它支持
 
 1. 创建虚拟环境（首次或环境重建时）：
    ```powershell
-   py -3.12 -m venv server\venv
+   py -3.13 -m venv server\venv
    ```
-2. 安装依赖：
+2. 安装依赖（Python 3.13 上 PyYAML 6.0.1 无预编译 wheel，需先用 setuptools 83.0.0 非隔离构建）：
    ```powershell
+   .\server\venv\Scripts\python.exe -m pip install "setuptools==83.0.0" wheel
+   .\server\venv\Scripts\python.exe -m pip install --no-build-isolation "PyYAML==6.0.1"
    .\server\venv\Scripts\python.exe -m pip install -r server\requirements.txt
    ```
 3. 初始化数据库（首次运行；已有管理员密码不会被覆盖）：

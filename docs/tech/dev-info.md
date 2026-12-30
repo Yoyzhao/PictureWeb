@@ -12,7 +12,7 @@
 |------|------|------|
 | 项目形态 | 分离式源码（`server/` + `web/`），生产由 Flask 托管 `web/dist` 一体化运行 | 开发期前端 Vite 代理 `/api` 到后端 |
 | 前端/全栈框架 | Vue 3（Composition API + `<script setup>`）+ Vite 7 + TypeScript | 入口 `web/src/main.ts` |
-| 后端实现 | Python 3.12 + Flask 3（Blueprint 分模块） | 开发入口 `server/run.py`；生产入口根 `prod_run.py` |
+| 后端实现 | Python 3.13 + Flask 3（Blueprint 分模块） | 开发入口 `server/run.py`；生产入口根 `prod_run.py` |
 | UI 方案 | Element Plus 2.13 + Tailwind CSS 3.4 + 自定义 CSS Variables + MiSans 字体 | 图标同时使用 `@element-plus/icons-vue` 与 `lucide-vue-next` |
 | 数据库类型 | 关系型：SQLite3 单文件 | 开发/测试库与生产库物理分离 |
 | 数据访问 | Python 标准库 `sqlite3` + 手写 SQL（参数绑定） | 无 ORM、无迁移框架；`server/app/utils/db.py` 内做启动建表与轻量迁移 |
@@ -25,9 +25,9 @@
 
 | 组件 | 版本 | 说明 |
 |------|------|------|
-| Python | 3.12.7（`D:\Python\Python312\python.exe`） | `D:\Python` 下同时存在 3.12.7 与 3.13.13（`Python313`）；`server/venv` 于 2026-10-24 使用 3.12.7 重建，依赖全部安装成功 |
+| Python | 3.13.13（`D:\Python\Python313\python.exe`） | `D:\Python` 下同时存在 3.12.7 与 3.13.13；`server/venv` 于 2026-12-31 使用 3.13.13 重建，依赖全部安装成功（生产 venv 同为 3.13.13） |
 | Node.js | v24.9.0 | 本机实测 |
-| 包管理器 | npm 11.19.0（前端）；pip 26.2.2（后端 venv） | 仓库有 `package-lock.json`，后端仅 `requirements.txt` |
+| 包管理器 | npm 11.19.0（前端）；pip 26.0.1（后端 venv） | 仓库有 `package-lock.json`，后端仅 `requirements.txt` |
 | 前端框架 | Vue ^3.4.15 + Vite ^7.3.1 + TypeScript ~5.3.3 | 依赖锁定见 `web/package-lock.json` |
 | 后端框架 | Flask 3.0.0 + Flask-Cors 4.0.0 | Werkzeug 3.1.9、Jinja2 3.1.6 |
 | 数据库 | SQLite3（随 Python 内置） | 测试库 `data/db/database.db` |
@@ -78,8 +78,8 @@
 
 | 场景 | 命令 | 备注 |
 |------|------|------|
-| 创建虚拟环境 | `py -3.12 -m venv server\venv` | 固定在 `server/venv`，不提交 Git |
-| 安装后端依赖 | `.\server\venv\Scripts\python.exe -m pip install -r server\requirements.txt` | 2026-10-24 已安装成功 |
+| 创建虚拟环境 | `py -3.13 -m venv server\venv` | 固定在 `server/venv`，不提交 Git |
+| 安装后端依赖 | `.\server\venv\Scripts\python.exe -m pip install "setuptools==83.0.0" wheel` → `... --no-build-isolation "PyYAML==6.0.1"` → `... -r server\requirements.txt` | 2026-12-31 在 3.13.13 重建成功；PyYAML 6.0.1 在 3.13 无 wheel，需 setuptools 83.0.0 非隔离构建 |
 | 前端开发 | `cd web; npm install; npm run dev` | Vite 默认 `5173`，`/api` 代理到 `http://127.0.0.1:5001` |
 | 前端类型检查 | `cd web; npm run check` | `vue-tsc -b`，2026-10-24 通过 |
 | 前端构建 | `cd web; npm run build` | 输出 `web/dist`，2026-10-24 通过 |
@@ -187,7 +187,7 @@
 |------|------|------|
 | 操作系统 | Windows 11 | 本机开发与生产部署同机 |
 | 终端工具 | PowerShell 7+ | 默认终端；命令需兼容 PowerShell 语法 |
-| 命令行工具 | `python` 3.12.7 / 3.13.13、`node` v24.9.0、`npm` 11.19.0、`git` 2.55.0、`rg` 15.0.0 | 两个 Python 均安装在 `D:\Python`；项目 venv 使用 3.12.7 |
+| 命令行工具 | `python` 3.12.7 / 3.13.13、`node` v24.9.0、`npm` 11.19.0、`git` 2.55.0、`rg` 15.0.0 | 两个 Python 均安装在 `D:\Python`；项目 venv 使用 3.13.13（`python` 默认 3.12.7，`py -3.13` 指向 3.13.13） |
 | 可用插件 | 浏览器控制（内置浏览器/外部 Chrome）、电脑控制、office-plugin、ppt-generator、prd-authoring、web-app-development、deep-research-assistant、html-report-presentation、record-and-replay | 按任务选用 |
 | 可用 Skill | `fullstack-general`（general-1.20.1，本项目主流程）、`TRAE-browseruse`、`webapp-testing`、`TRAE-debugger`、`TRAE-code-review`、`TRAE-security-review` 等 | |
 | MCP 服务 | Chrome DevTools MCP（页面/网络/性能调试）、Knowledge Graph Memory（知识图谱记忆）、Record & Replay（操作录制） | |
@@ -199,7 +199,7 @@
 |------|---------|------|------|
 | `rg`（ripgrep） | 是 | 15.0.0 | 全文内容检索 |
 | `git` | 是 | 2.55.0 | 版本控制 |
-| `python` | 是 | 3.12.7 / 3.13.13 | 后端运行、脚本、数据库检查（项目 venv 用 3.12.7） |
+| `python` | 是 | 3.12.7 / 3.13.13 | 后端运行、脚本、数据库检查（项目 venv 用 3.13.13） |
 | `node` | 是 | v24.9.0 | 前端构建与开发服务器 |
 | `npm` | 是 | 11.19.0 | 前端依赖与脚本 |
 | `ffmpeg` | 是 | N-124437 | 视频抽帧/转封装（M4） |

@@ -4,7 +4,7 @@
 
 ## 1. 环境准备
 
-- **Python 3.12**（本机为 `D:\Python\Python312\python.exe`；3.13 也可用，但项目依赖按 3.12 验证）
+- **Python 3.13**（本机为 `D:\Python\Python313\python.exe`；开发与生产 venv 均使用 3.13.13）
 - **Node.js v18+ & npm**
 - **PowerShell 7**
 - **Servy**（注册 Windows 服务，当前生产使用）：https://github.com/aelassas/servy
@@ -48,9 +48,12 @@ npm run build
 
 ```powershell
 cd D:\Workspace\_deploy\PicGallery
-py -3.12 -m venv server\venv
+py -3.13 -m venv server\venv
 .\server\venv\Scripts\Activate.ps1
 .\server\venv\Scripts\python.exe -m pip install --upgrade pip
+# Python 3.13 上 PyYAML 6.0.1 无预编译 wheel，需用 setuptools 83.0.0 非隔离构建
+.\server\venv\Scripts\python.exe -m pip install "setuptools==83.0.0" wheel
+.\server\venv\Scripts\python.exe -m pip install --no-build-isolation "PyYAML==6.0.1"
 .\server\venv\Scripts\python.exe -m pip install -r server\requirements.txt
 ```
 
